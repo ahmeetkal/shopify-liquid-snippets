@@ -1,0 +1,16 @@
+{% comment %}
+  Usage: {% render 'cart-upsell-note', threshold: 5000 %}
+  Note: threshold is in cents (e.g., 5000 = 50.00)
+{% endcomment %}
+
+{% assign free_shipping_threshold = threshold | default: 5000 | plus: 0 %}
+{% assign current_total = cart.total_price | plus: 0 %}
+
+<div class="cart-shipping-bar">
+  {% if current_total >= free_shipping_threshold %}
+    <p>You unlocked free shipping.</p>
+  {% else %}
+    {% assign remaining = free_shipping_threshold | minus: current_total %}
+    <p>Add {{ remaining | money }} more to unlock free shipping.</p>
+  {% endif %}
+</div>
