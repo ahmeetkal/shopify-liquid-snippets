@@ -1,0 +1,12 @@
+{% comment %}
+  Usage: {% render 'discount-badge', product: product %}
+{% endcomment %}
+
+{% assign target_product = product %}
+{% if target_product.compare_at_price > target_product.price and target_product.compare_at_price > 0 %}
+  {% assign diff = target_product.compare_at_price | minus: target_product.price %}
+  {% assign pct = diff | times: 100.0 | divided_by: target_product.compare_at_price | round %}
+  {% if pct > 0 %}
+    <span class="discount-badge">-{{ pct }}%</span>
+  {% endif %}
+{% endif %}
