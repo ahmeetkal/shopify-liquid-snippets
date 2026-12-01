@@ -1,0 +1,17 @@
+{% comment %}
+  Usage: {% render 'shipping-estimate', min_days: 2, max_days: 5 %}
+{% endcomment %}
+
+{% assign min_d = min_days | default: 3 | plus: 0 %}
+{% assign max_d = max_days | default: 7 | plus: 0 %}
+
+{% assign min_seconds = min_d | times: 86400 %}
+{% assign max_seconds = max_d | times: 86400 %}
+
+{% assign now_timestamp = 'now' | date: '%s' | plus: 0 %}
+{% assign start_date = now_timestamp | plus: min_seconds | date: '%d.%m.%Y' %}
+{% assign end_date = now_timestamp | plus: max_seconds | date: '%d.%m.%Y' %}
+
+<div class="shipping-estimate">
+  <span>Estimated delivery: <strong>{{ start_date }}</strong> – <strong>{{ end_date }}</strong></span>
+</div>
